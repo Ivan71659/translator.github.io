@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <link href="https://fonts.googleapis.com/css2?family=Imperial+Script&display=swap" rel="stylesheet">
+  <title>Translation</title>
+  
+  <style>
+    body {
+      background-color: #e3ccca;
+      font-weight: 400;
+      font-style: normal;
+      text-align: center;
+      margin: 0;
+      padding: 0;
+    }
+  </style>
+</head>
+
+<body>
+  <h1>Translation</h1>
+  <label> Type here: </label><br>
+  <textarea rows = "2" cols = "30" required id = "input"></textarea>
+  
+  <br>
+  <br>
+  
+  <label> Translated text: </label><br>
+  <textarea rows = "2" cols = "30" readonly id = "output"></textarea>
+
+  <br>
+  <br>
+  
+  <button onclick = "getTranslation ()">Confirm</button>
+
+  <script>
+    async function getTranslation () {	        
+      var input = document.getElementById("input").value;
+      var toLanguage = "fr";
+      var fromLanguage = "en";
+      var encodedInput = encodeURIComponent(input);
+      var link = `https://nlp-translation.p.rapidapi.com/v1/translate?text=${encodedInput}&to=${toLanguage}&from=${fromLanguage}`;
+      var options = {
+        method: 'GET',
+        headers: {
+          'X-RapidAPI-Key': 'fd68cb94e9msh0e747149ce855d2p1070bdjsnf4c51f0e2c19',
+          'X-RapidAPI-Host': 'nlp-translation.p.rapidapi.com'
+        }
+      };
+      var response = await fetch (link, options);
+      var data = await response.json ();
+
+      var translation = data.translated_text.fr;
+      var output = document.getElementById ("output");
+      output.value = translation;
+    }
+  </script>
+</body>
+</html>
